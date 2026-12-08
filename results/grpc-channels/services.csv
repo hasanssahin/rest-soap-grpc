@@ -1,0 +1,4 @@
+service,jar_bytes,startup_seconds,idle_rss_mb
+rest,20189525,0.58,314,5
+soap,23328682,0.63,345,7
+grpc,24491811,0.447,338,7

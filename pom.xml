@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.2.0</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>dev.servicebench</groupId>
+    <artifactId>servicebench-parent</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>servicebench</name>
+    <description>REST, SOAP and gRPC: a comparative performance study on Spring Boot</description>
+
+    <modules>
+        <module>core</module>
+        <module>soap-contract</module>
+        <module>grpc-contract</module>
+        <module>rest-service</module>
+        <module>soap-service</module>
+        <module>grpc-service</module>
+        <module>benchmark</module>
+    </modules>
+
+    <properties>
+        <java.version>25</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <hdrhistogram.version>2.2.2</hdrhistogram.version>
+        <jaxb2-maven-plugin.version>4.3.1</jaxb2-maven-plugin.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>dev.servicebench</groupId>
+                <artifactId>core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>dev.servicebench</groupId>
+                <artifactId>soap-contract</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>dev.servicebench</groupId>
+                <artifactId>grpc-contract</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.hdrhistogram</groupId>
+                <artifactId>HdrHistogram</artifactId>
+                <version>${hdrhistogram.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+</project>

@@ -1,0 +1,12 @@
+date: 2026-12-06T20:08:22Z
+os: Darwin 25.6.0 arm64
+macos: 26.7.3
+cpu: Apple M5 Pro
+logical_cpus: 18
+cores_perflevel0: 6 (Super)
+cores_perflevel1: 12 (Performance)
+memory_bytes: 25769803776
+java: openjdk version "25.0.5.1" 2026-11-17
+server_jvm_opts: -Xms2g -Xmx2g
+client_jvm_opts: -Xms4g -Xmx4g
+benchmark_args: --protocols=grpc --grpc-extra-channels=2,4,8 --scenarios=get-product,list-100 --concurrency=16,64,256 --rounds=3 --duration=8 --warmup=4 --global-warmup=15 --open-loop-fraction=0

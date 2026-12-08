@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>dev.servicebench</groupId>
+        <artifactId>servicebench-parent</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>benchmark</artifactId>
+    <name>benchmark</name>
+    <description>Load generator that drives all three services through their idiomatic Java clients</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>dev.servicebench</groupId>
+            <artifactId>core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>dev.servicebench</groupId>
+            <artifactId>soap-contract</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>dev.servicebench</groupId>
+            <artifactId>grpc-contract</artifactId>
+        </dependency>
+
+        <!-- REST client: Spring RestClient + Jackson -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-restclient</artifactId>
+        </dependency>
+
+        <!-- SOAP client: Spring WS WebServiceTemplate + JAXB + SAAJ -->
+        <dependency>
+            <groupId>org.springframework.ws</groupId>
+            <artifactId>spring-ws-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.sun.xml.messaging.saaj</groupId>
+            <artifactId>saaj-impl</artifactId>
+        </dependency>
+
+        <!-- HTTP transport shared by the REST and SOAP clients -->
+        <dependency>
+            <groupId>org.apache.httpcomponents.client5</groupId>
+            <artifactId>httpclient5</artifactId>
+        </dependency>
+
+        <!-- gRPC client: grpc-java on Netty -->
+        <dependency>
+            <groupId>io.grpc</groupId>
+            <artifactId>grpc-netty</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.hdrhistogram</groupId>
+            <artifactId>HdrHistogram</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>dev.servicebench.benchmark.BenchmarkMain</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

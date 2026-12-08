@@ -1,0 +1,13 @@
+protocol,scenario,request_bytes,response_bytes
+REST,get-product,0,332
+SOAP,get-product,257,780
+gRPC,get-product,7,215
+REST,list-100,0,36848
+SOAP,list-100,294,58480
+gRPC,list-100,7,24557
+REST,list-1000,0,370610
+SOAP,list-1000,295,585710
+gRPC,list-1000,8,247861
+REST,create-order,523,121
+SOAP,create-order,1400,460
+gRPC,create-order,182,46

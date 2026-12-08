@@ -1,0 +1,12 @@
+target/
+.venv/
+__pycache__/
+*.log
+.idea/
+*.iml
+.vscode/
+.DS_Store
+.claude/
+
+# Siteye aktarma araclari (arastirmanin parcasi degil)
+docs/blog-assets/
